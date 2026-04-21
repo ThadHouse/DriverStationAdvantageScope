@@ -4,7 +4,7 @@
     <AssemblyName>WPILib.DriverStation.AdvantageScope</AssemblyName>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Authors>WPILibSuite</Authors>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Mechanical-Advantage/AdvantageScope</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Mechanical-Advantage/AdvantageScope</RepositoryUrl>
     <RepositoryCommit>99c7917774457b794a826dc4ad1829a3614d8d00</RepositoryCommit>
@@ -19,7 +19,11 @@
 
   <ItemGroup>
     <None Include="LICENSE" Pack="true" PackagePath="" />
-    <None Include="wpilib-128.png" Pack="true" PackagePath="\"/>
+    <None Include="wpilib-128.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="10.0.6" />
   </ItemGroup>
 
 </Project>
