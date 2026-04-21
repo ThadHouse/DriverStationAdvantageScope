@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>WPILib.DriverStation.AdvantageScope</AssemblyName>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Authors>WPILibSuite</Authors>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageProjectUrl>https://github.com/Mechanical-Advantage/AdvantageScope</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Mechanical-Advantage/AdvantageScope</RepositoryUrl>
+    <RepositoryCommit>99c7917774457b794a826dc4ad1829a3614d8d00</RepositoryCommit>
+    <PackageIcon>wpilib-128.png</PackageIcon>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+    <Version>2027.0.0-alpha-1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot/**/*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE" Pack="true" PackagePath="" />
+    <None Include="wpilib-128.png" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+
+</Project>
