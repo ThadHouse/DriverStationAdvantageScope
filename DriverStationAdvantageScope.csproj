@@ -10,7 +10,7 @@
     <RepositoryCommit>99c7917774457b794a826dc4ad1829a3614d8d00</RepositoryCommit>
     <PackageIcon>wpilib-128.png</PackageIcon>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
-    <Version>2027.0.0-alpha-1</Version>
+    <Version>2027.0.0-alpha-3</Version>
   </PropertyGroup>
 
   <ItemGroup>
