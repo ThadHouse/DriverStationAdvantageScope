@@ -1,1 +1,27 @@
-var e;!function(e){e[e.FRC6328=0]="FRC6328",e[e.WPILib=1]="WPILib",e[e.Lite=2]="Lite"}(e||(e={}));const t=e.Lite,a=Array.from(document.getElementsByTagName("input")),n=document.getElementsByTagName("button")[0];window.addEventListener("message",(e=>{if("port"===e.data){let t=e.ports[0];a.forEach((e=>{e.addEventListener("change",(()=>{!function(){let e=a.every((e=>e.checked));n.disabled=!e}()}))})),n.addEventListener("click",(()=>{t.postMessage(null)})),t.onmessage=e=>{let t=e.data;Array.from(document.getElementsByClassName("beta-only")).forEach((e=>{e.hidden=t})),Array.from(document.getElementsByClassName("alpha-only")).forEach((e=>{e.hidden=!t}))}}})),window.addEventListener("load",(()=>{Array.from(document.getElementsByClassName("desktop-only")).forEach((a=>{a.hidden=t===e.Lite})),Array.from(document.getElementsByClassName("lite-only")).forEach((a=>{a.hidden=t!==e.Lite}))}));
+import { r as e } from "./chunk/buildConstants.js";
+const t = Array.from(document.getElementsByTagName("input")), a = document.getElementsByTagName("button")[0];
+window.addEventListener("message", ((e) => {
+	if ("port" === e.data) {
+		let n = e.ports[0];
+		t.forEach(((e) => {
+			e.addEventListener("change", (() => {
+				a.disabled = !t.every(((e) => e.checked));
+			}));
+		})), a.addEventListener("click", (() => {
+			n.postMessage(null);
+		})), n.onmessage = (e) => {
+			let t = e.data;
+			Array.from(document.getElementsByClassName("beta-only")).forEach(((e) => {
+				e.hidden = t;
+			})), Array.from(document.getElementsByClassName("alpha-only")).forEach(((e) => {
+				e.hidden = !t;
+			}));
+		};
+	}
+})), window.addEventListener("load", (() => {
+	Array.from(document.getElementsByClassName("desktop-only")).forEach(((t) => {
+		t.hidden = e;
+	})), Array.from(document.getElementsByClassName("lite-only")).forEach(((t) => {
+		t.hidden = !e;
+	}));
+}));

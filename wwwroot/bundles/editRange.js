@@ -1,1 +1,22 @@
-function e(e){let t=Math.round(1e6*e)/1e6;return-0===t&&(t=0),t}const t=document.getElementById("min"),n=document.getElementById("max"),a=document.getElementById("exit"),d=document.getElementById("confirm");window.addEventListener("message",(o=>{if("port"===o.data){let r=o.ports[0];r.onmessage=o=>{if("object"==typeof o.data&&"isFocused"in o.data)return void Array.from(document.getElementsByTagName("button")).forEach((e=>{o.data.isFocused?e.classList.remove("blurred"):e.classList.add("blurred")}));let s=o.data;function i(){let e=Number(t.value),a=Number(n.value);e>=a?alert("Maximum must be greater than minimum."):r.postMessage([e,a])}t.value=e(s[0]).toString(),n.value=e(s[1]).toString(),n.select(),a.addEventListener("click",(()=>{r.postMessage(s)})),d.addEventListener("click",i),window.addEventListener("keydown",(e=>{"Enter"===e.code&&i()}))}}}));
+import { c as e } from "./chunk/util.js";
+const t = document.getElementById("min"), n = document.getElementById("max"), a = document.getElementById("exit"), d = document.getElementById("confirm");
+window.addEventListener("message", ((s) => {
+	if ("port" === s.data) {
+		let o = s.ports[0];
+		o.onmessage = (s) => {
+			if ("object" == typeof s.data && "isFocused" in s.data) return void Array.from(document.getElementsByTagName("button")).forEach(((e) => {
+				s.data.isFocused ? e.classList.remove("blurred") : e.classList.add("blurred");
+			}));
+			let m = s.data;
+			function r() {
+				let e = Number(t.value), a = Number(n.value);
+				e >= a ? alert("Maximum must be greater than minimum.") : o.postMessage([e, a]);
+			}
+			t.value = e(m[0]).toString(), n.value = e(m[1]).toString(), n.select(), a.addEventListener("click", (() => {
+				o.postMessage(m);
+			})), d.addEventListener("click", r), window.addEventListener("keydown", ((e) => {
+				"Enter" === e.code && r();
+			}));
+		};
+	}
+}));
