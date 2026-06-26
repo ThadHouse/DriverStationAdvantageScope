@@ -7,10 +7,10 @@
     <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Mechanical-Advantage/AdvantageScope</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Mechanical-Advantage/AdvantageScope</RepositoryUrl>
-    <RepositoryCommit>99c7917774457b794a826dc4ad1829a3614d8d00</RepositoryCommit>
+    <RepositoryCommit>bf769072237e4a4e590b36f37d0084b1e1162a7d</RepositoryCommit>
     <PackageIcon>wpilib-128.png</PackageIcon>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
-    <Version>2027.0.0-alpha-4</Version>
+    <Version>2027.0.0-alpha-5</Version>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,6 +1,1 @@
-var t;
-(function(t) {
-	t[t.FRC6328 = 0] = "FRC6328", t[t.WPILib = 1] = "WPILib", t[t.Lite = 2] = "Lite", t[t.LiteDS = 3] = "LiteDS";
-})(t || (t = {}));
-const i = t.LiteDS, L = i === t.Lite || i === t.LiteDS;
-export { t as n, L as r, i as t };
+var e;(function(e){e[e.FRC6328=0]=`FRC6328`,e[e.WPILib=1]=`WPILib`,e[e.Lite=2]=`Lite`,e[e.LiteDS=3]=`LiteDS`})(e||={});const t=e.LiteDS,n=t===e.Lite||t===e.LiteDS;export{e as n,n as r,t};
