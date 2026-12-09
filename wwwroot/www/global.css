@@ -62,7 +62,7 @@ button > img {
   max-width: 100%;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) scale(75%);
+  transform: translate(-50%, -50%) scale(100%);
 
   pointer-events: none;
 
@@ -114,4 +114,8 @@ button:not(:disabled):active {
   button:not(:disabled):active {
     background-color: #444;
   }
+}
+
+canvas {
+  direction: ltr;
 }

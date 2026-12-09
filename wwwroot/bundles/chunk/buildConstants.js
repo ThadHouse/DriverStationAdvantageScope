@@ -1,1 +1,1 @@
-var e;(function(e){e[e.FRC6328=0]=`FRC6328`,e[e.WPILib=1]=`WPILib`,e[e.Lite=2]=`Lite`,e[e.LiteDS=3]=`LiteDS`})(e||={});const t=e.LiteDS,n=t===e.Lite||t===e.LiteDS;export{e as n,n as r,t};
+typeof window<`u`&&(window.t=window.parent.t,window.lang=window.parent.lang);var e;(function(e){e[e.FRC6328=0]=`FRC6328`,e[e.WPILib=1]=`WPILib`,e[e.Lite=2]=`Lite`,e[e.LiteDS=3]=`LiteDS`})(e||={});const t=e.LiteDS,n=t===e.Lite||t===e.LiteDS;export{e as n,n as r,t};
