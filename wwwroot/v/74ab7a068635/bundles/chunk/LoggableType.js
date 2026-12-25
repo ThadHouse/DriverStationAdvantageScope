@@ -1,0 +1,1 @@
+typeof window<`u`&&window.parent!==window&&(window.t=window.parent.t,window.lang=window.parent.lang);var e;(function(e){e[e.Raw=0]=`Raw`,e[e.Boolean=1]=`Boolean`,e[e.Number=2]=`Number`,e[e.String=3]=`String`,e[e.BooleanArray=4]=`BooleanArray`,e[e.NumberArray=5]=`NumberArray`,e[e.StringArray=6]=`StringArray`,e[e.Empty=7]=`Empty`})(e||={});var t=e;export{t};

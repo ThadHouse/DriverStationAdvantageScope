@@ -11,6 +11,33 @@
 <html>
   <head>
     <meta charset="UTF-8" />
+    <base href="v/74ab7a068635/" />
+    <script>
+      (() => {
+        let buildCheckPromise = null;
+        window.checkServerBuildId = (force = false) => {
+          if (!force && buildCheckPromise) return buildCheckPromise;
+          buildCheckPromise = (async () => {
+            try {
+              const response = await fetch(new URL("build.json", window.location.href), { cache: "no-store" });
+              if (!response.ok) return false;
+              const data = await response.json();
+              if (typeof data?.buildId === "string" && data.buildId !== "74ab7a068635") {
+                const key = "AdvantageScopeLite/reloaded-build";
+                if (sessionStorage.getItem(key) !== data.buildId) {
+                  sessionStorage.setItem(key, data.buildId);
+                  location.reload();
+                  return true;
+                }
+              }
+            } catch {}
+            return false;
+          })();
+          return buildCheckPromise;
+        };
+        window.checkServerBuildId();
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -68,7 +95,7 @@
         font-size: calc(min(5vh, 5vw));
       }
 
-      @media (prefers-color-scheme: dark) {
+      :where(html.dark) {
         div.too-small {
           background-color: #222;
         }
@@ -96,7 +123,7 @@
         box-shadow: 0px 0px 3px 0px #00000022;
       }
 
-      @media (prefers-color-scheme: dark) {
+      :where(html.dark) {
         body {
           background-color: #222;
         }
@@ -139,7 +166,7 @@
         background-color: #fff;
       }
 
-      @media (prefers-color-scheme: dark) {
+      :where(html.dark) {
         iframe.popup-frame {
           border: 1px solid #4a4a4a;
           background-color: #222;
@@ -173,7 +200,7 @@
         opacity: 0.35;
       }
 
-      @media (prefers-color-scheme: dark) {
+      :where(html.dark) {
         .popup-menu .popup-menu--submenu-content,
         .popup-menu .popup-menu--container {
           background: #191919;
@@ -218,6 +245,12 @@
     <script>
       const SIDEBAR_WIDTH_KEY = "AdvantageScopeLite/sidebar-width";
       const DIRECTION_KEY = "AdvantageScopeLite/direction";
+      const THEME_KEY = "AdvantageScopeLite/theme";
+
+      // Update theme for loading background
+      let theme = window.localStorage.getItem(THEME_KEY);
+      let isDark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", isDark);
 
       // Update side bar width and layout direction for loading background
       let width = window.localStorage.getItem(SIDEBAR_WIDTH_KEY);
@@ -234,8 +267,8 @@
           let localeDir = locale.textInfo
             ? locale.textInfo.direction
             : locale.getTextInfo
-            ? locale.getTextInfo().direction
-            : undefined;
+              ? locale.getTextInfo().direction
+              : undefined;
           if (localeDir === "rtl") {
             document.documentElement.dir = "rtl";
           }
@@ -266,7 +299,7 @@
       </div>
     </div>
 
-    <iframe src="www/hub.html" class="hub-frame"></iframe>
+    <iframe src="" class="hub-frame"></iframe>
     <iframe src="" class="popup-frame" hidden></iframe>
     <div class="pointer-block" hidden></div>
     <div class="menu-anchor"></div>

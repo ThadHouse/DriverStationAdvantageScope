@@ -7,13 +7,20 @@
     <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Mechanical-Advantage/AdvantageScope</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Mechanical-Advantage/AdvantageScope</RepositoryUrl>
-    <RepositoryCommit>bf769072237e4a4e590b36f37d0084b1e1162a7d</RepositoryCommit>
+    <RepositoryCommit>4d3a53d138fb60f26f6543ca45bd9092c64a1147</RepositoryCommit>
     <PackageIcon>wpilib-128.png</PackageIcon>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
-    <Version>27.0.0-beta-1</Version>
+    <Version>2027.0.0-beta-2</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RunCommand>dotnet</RunCommand>
+    <RunArguments>run --file Update.cs</RunArguments>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Update.cs" />
     <EmbeddedResource Include="wwwroot/**/*" />
   </ItemGroup>
 
