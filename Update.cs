@@ -10,12 +10,13 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 const string Project = "DriverStationAdvantageScope.csproj";
+const string Repository = "Mechanical-Advantage/AdvantageScope";
 
 try
 {
     using var github = new HttpClient
     {
-        BaseAddress = new Uri("https://api.github.com/repos/Mechanical-Advantage/AdvantageScope/")
+        BaseAddress = new Uri($"https://api.github.com/repos/{Repository}/")
     };
     github.DefaultRequestHeaders.UserAgent.ParseAdd("DriverStationAdvantageScope");
 
@@ -29,7 +30,9 @@ try
 
     github.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.sha");
     var commit = (await github.GetStringAsync($"commits/{tag}")).Trim();
-    await InstallAsync(zip, version, commit);
+    github.DefaultRequestHeaders.Accept.Clear();
+    var license = await DownloadLicenseAsync(github, commit);
+    await InstallAsync(zip, version, commit, license);
     Console.WriteLine($"Updated AdvantageScope Lite DS to {version} ({commit}).");
     return 0;
 }
@@ -67,28 +70,50 @@ static string PackageVersion(string tag)
     return "20" + match.Groups[1].Value;
 }
 
-static async Task InstallAsync(byte[] zip, string version, string commit)
+static async Task<License> DownloadLicenseAsync(HttpClient github, string commit)
+{
+    var source = $"https://raw.githubusercontent.com/{Repository}/{commit}/";
+    var text = await github.GetStringAsync(source + "LICENSE");
+    if (string.IsNullOrWhiteSpace(text))
+        throw new InvalidDataException("The upstream LICENSE is empty.");
+
+    // GitHub reports NOASSERTION for AdvantageScope, so use its declared SPDX license.
+    var package = await github.GetFromJsonAsync<PackageJson>(source + "package.json");
+    var expression = package?.License;
+    // Restrict the characters written to the project so MSBuild treats them as literal text.
+    if (string.IsNullOrWhiteSpace(expression) || !Regex.IsMatch(expression, @"\A[A-Za-z0-9.+() -]+\z"))
+        throw new InvalidDataException("The upstream package.json license is missing or malformed.");
+
+    return new License(text, expression);
+}
+
+static async Task InstallAsync(byte[] zip, string version, string commit, License license)
 {
     // Stage on the same volume so the complete directory can be renamed into place.
     var staged = Path.Combine("obj", $"wwwroot-{Guid.NewGuid():N}");
     var previous = staged + ".previous";
+    var stagedLicense = staged + ".LICENSE";
     try
     {
         ZipFile.ExtractToDirectory(new MemoryStream(zip), staged);
         if (!File.Exists(Path.Combine(staged, "index.html")))
             throw new InvalidDataException("The DS zip is missing index.html at its root.");
+        File.WriteAllText(stagedLicense, license.Text);
 
         var original = File.ReadAllBytes(Project);
         try
         {
-            await UpdateProjectAsync(version, commit);
+            await UpdateProjectAsync(version, commit, license.Expression);
             if (Directory.Exists("wwwroot"))
                 Directory.Move("wwwroot", previous);
             Directory.Move(staged, "wwwroot");
+            File.Move(stagedLicense, "LICENSE", overwrite: true);
         }
         catch
         {
             File.WriteAllBytes(Project, original);
+            if (!Directory.Exists(staged))
+                Directory.Move("wwwroot", staged);
             if (Directory.Exists(previous))
                 Directory.Move(previous, "wwwroot");
             throw;
@@ -99,12 +124,13 @@ static async Task InstallAsync(byte[] zip, string version, string commit)
     }
     finally
     {
+        File.Delete(stagedLicense);
         if (Directory.Exists(staged))
             Directory.Delete(staged, recursive: true);
     }
 }
 
-static async Task UpdateProjectAsync(string version, string commit)
+static async Task UpdateProjectAsync(string version, string commit, string licenseExpression)
 {
     using var update = Process.Start("dotnet", $"package update --project {Project}")!;
     await update.WaitForExitAsync();
@@ -117,8 +143,11 @@ static async Task UpdateProjectAsync(string version, string commit)
     var properties = project.Root!.Elements("PropertyGroup");
     properties.Elements("Version").Single().Value = version;
     properties.Elements("RepositoryCommit").Single().Value = commit;
+    properties.Elements("PackageLicenseExpression").Single().Value = licenseExpression;
     File.WriteAllText(Project, project.ToString(SaveOptions.DisableFormatting), Encoding.UTF8);
 }
 
 record Release(string TagName, bool Draft, DateTimeOffset? PublishedAt, Asset[] Assets);
 record Asset(string Name, string BrowserDownloadUrl, string? Digest);
+record PackageJson(string? License);
+record License(string Text, string Expression);

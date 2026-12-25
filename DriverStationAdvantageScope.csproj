@@ -9,6 +9,7 @@
     <RepositoryUrl>https://github.com/Mechanical-Advantage/AdvantageScope</RepositoryUrl>
     <RepositoryCommit>4d3a53d138fb60f26f6543ca45bd9092c64a1147</RepositoryCommit>
     <PackageIcon>wpilib-128.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
     <Version>2027.0.0-beta-2</Version>
   </PropertyGroup>
@@ -26,6 +27,7 @@
 
   <ItemGroup>
     <None Include="LICENSE" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
     <None Include="wpilib-128.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
