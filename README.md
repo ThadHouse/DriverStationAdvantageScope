@@ -17,3 +17,13 @@ runs `dotnet package update`, and updates the upstream commit and package versio
 The package uses a four-digit year, so `v27.0.0-beta-2` becomes `2027.0.0-beta-2`.
 
 Run `dotnet pack -c Release` to build the NuGet package from the current files.
+
+## CI and publishing
+
+Pull requests and pushes to `main` or any tag build the Release package and
+upload the `.nupkg` as a GitHub Actions artifact.
+
+Pushing a tag to `wpilibsuite/DriverStationAdvantageScope` also publishes that
+package to WPILib's `wpilib-nuget-development-local` Artifactory repository.
+Check the version in `DriverStationAdvantageScope.csproj` before tagging.
+The tag triggers publishing and the project file sets the package version.

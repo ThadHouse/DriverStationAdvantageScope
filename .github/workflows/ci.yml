@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build NuGet package
+        run: dotnet pack DriverStationAdvantageScope.csproj --configuration Release --output bin/packages
+
+      - name: Upload NuGet package
+        uses: actions/upload-artifact@v7
+        with:
+          path: bin/packages/*.nupkg
+          if-no-files-found: error
+          archive: false
+
+      - name: Publish NuGet package to Artifactory
+        if: >-
+          github.repository == 'wpilibsuite/DriverStationAdvantageScope' &&
+          github.event_name == 'push' &&
+          github.ref_type == 'tag' &&
+          !github.event.deleted
+        env:
+          NUGET_SOURCE: https://wpilib.jfrog.io/artifactory/api/nuget/wpilib-nuget-development-local
+          ARTIFACTORY_USERNAME: ${{ secrets.ARTIFACTORY_USERNAME }}
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD }}
+        run: |
+          package_id=WPILib.DriverStation.AdvantageScope
+          version=$(dotnet msbuild DriverStationAdvantageScope.csproj -property:Configuration=Release -getProperty:PackageVersion)
+          dotnet nuget push "bin/packages/$package_id.$version.nupkg" \
+            --source "$NUGET_SOURCE/$package_id/$version" \
+            --api-key "${ARTIFACTORY_USERNAME:?}:${ARTIFACTORY_PASSWORD:?}"
